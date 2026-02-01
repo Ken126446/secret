@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    h1 {
+      color: #e60073;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+    }
+
+    #yesBtn:active {
+      transform: scale(0.95);
+    }
+
+    #noBtn {
+      background: #ccc;
+      color: #333;
+      position: absolute;
+      left: 50%;
+      top: 60px;
+      transform: translateX(-50%);
+    }
+
+    .decor {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 6s infinite ease-in-out;
+      opacity: 0.9;
+    }
+
+    .decor.heart { color: #ff3366; }
+    .decor.rose { color: #d10047; }
+    .decor.balloon { color: #ff6699; }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Mobile optimization */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.7rem; }
+      button { width: 80%; }
+      #noBtn { top: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorations -->
+  <div class="decor heart" style="top:10%; left:10%;">❤️</div>
+  <div class="decor balloon" style="top:15%; right:12%;">🎈</div>
+  <div class="decor rose" style="bottom:15%; left:8%;">🌹</div>
+  <div class="decor heart" style="bottom:10%; right:10%;">💖</div>
+
+  <div class="container">
+    <h1>Will you be my Valentine? 💕</h1>
+    <p>I promise chocolates, smiles, and lots of love 🥰</p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">YES 💘</button>
+      <button id="noBtn">NO 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    // Move the NO button when user tries to touch or hover
+    function moveNoButton() {
+      const container = document.querySelector('.buttons');
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          background:linear-gradient(180deg, #ff758c, #ff7eb3);
+          color:white;
+          text-align:center;
+          padding:20px;">
+          <h1>YAY!!! 💖💖💖</h1>
+          <p style="font-size:1.3rem;">Best Valentine ever! 🌹🎈🍫</p>
+          <p>You just made my heart very happy 😍</p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
